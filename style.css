@@ -433,3 +433,31 @@ main {
       0px 0 0px rgba(51, 64, 89, 0);
   }
 }
+@media (max-width: 768px) {
+  body {
+    background: linear-gradient(
+      180deg, /* 垂線方向（上から下）に変更 */
+      #e8fdff 0%,
+      #e8fdff calc(8% - 10px),
+      rgba(0,0,0,0.15) calc(8% - 10px),
+      rgba(0,0,0,0.05) 8%,
+      #ffffff 8%,
+      #ffffff 92%,
+      rgba(0,0,0,0.05) 92%,
+      rgba(0,0,0,0.15) calc(92% + 10px),
+      #e8fdff calc(92% + 10px),
+      #e8fdff 100%
+    );
+  }
+}
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .section-heading,
+  .achievements-heading,
+  .gallery-title {
+    font-size: 1.3rem;
+  }
+}
