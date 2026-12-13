@@ -439,82 +439,86 @@ main {
   display: none;
 }
 
-/* スマホ表示（画面幅768px以下） */
 @media (max-width: 768px) {
   html,
   body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    background-color: #ffffff;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh;
+    background: #ffffff !important; /* 左右の水色・影グラデーションを解除 */
     overflow-x: hidden;
+    box-sizing: border-box;
   }
 
-  /* 上部の水色帯 */
+  /* 上部の水色帯（HTMLに .site-header がある場合） */
   .site-header {
-    background-color: #e8fdff;
+    display: block;
     width: 100%;
     height: 64px;
-    box-sizing: border-box;
+    background-color: #e8fdff;
   }
 
-  /* 中央の白い紙エリア：横幅いっぱい */
+  /* 白い紙エリアを画面幅いっぱいに */
   .page-paper,
   main {
-    background-color: #ffffff;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 16px 20px;
-    box-shadow: none;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 16px 20px 24px !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
     box-sizing: border-box;
   }
 
-  /* タイトルからボタンまでの距離をしっかり開ける */
-  .page-paper h1,
-  main h1 {
-    margin-top: 12px;
-    margin-bottom: 40px; /* ここを広げてボタンをぐっと下げる */
+  /* タイトル「0kam Portfolio」の上下余白をしっかり確保 */
+  h1,
+  .single-letter-blur {
+    margin-top: 20px !important;
+    margin-bottom: 28px !important;
     line-height: 1.3;
   }
 
-  /* ボタン群 */
+  /* ボタン群：少し下に下げて、下の見出しとのバランスも整える */
   .tab-nav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin-top: 0;
-    margin-bottom: 40px; /* 下のコンテンツとも適切な距離を取る */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin-top: 24px !important;
+    margin-bottom: 32px !important;
   }
 
-  /* 文字が変な改行をしないよう幅を確保 */
   .tab-nav button {
     min-width: 180px;
-    padding: 10px 18px;
+    padding: 10px 20px;
     white-space: nowrap;
     box-sizing: border-box;
   }
 
-  /* 下部の水色帯と著作権表記の上下・左右中央揃え */
-  .site-footer {
-    background-color: #e8fdff;
+  /* 下部の水色帯と著作権表記の中央揃え */
+  .site-footer,
+  footer {
+    width: 100% !important;
     min-height: 96px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
+    background-color: #e8fdff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 32px !important;
+    padding: 16px !important;
     box-sizing: border-box;
   }
 
-  .copyright {
-    margin: 0;
+  .site-footer p,
+  .copyright,
+  footer p {
+    margin: 0 !important;
     text-align: center;
   }
 
-  /* スマホ専用改行を有効化 */
+  /* スマホ専用改行 */
   .mobile-break {
-    display: block;
+    display: block !important;
   }
 }
