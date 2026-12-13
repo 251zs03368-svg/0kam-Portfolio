@@ -436,47 +436,43 @@ main {
 
 @media (max-width: 768px) {
   body {
-    background: #ffffff;
+    background-color: #e8fdff; /* 背景全体を水色に */
+    margin: 0;
+    padding: 0;
     min-height: 100vh;
-    padding-top: 5rem;
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
   }
 
-  /* 上下の水色帯をページとは別レイヤーで固定 */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
+  main {
+    background-color: #ffffff; /* 白い紙部分 */
     width: 100%;
-    height: 4rem;
-    background: #e8fdff;
-    border-bottom: 3px solid rgba(0, 0, 0, 0.15);
-    z-index: -1;
+    /* 上下の水色領域を約4remずつ残す計算 */
+    min-height: calc(100vh - 8rem);
+    padding-top: 2rem; /* 元々の白い部分の上部余白を維持 */
+    padding-bottom: 2rem;
+    box-sizing: border-box;
   }
 
-  body::after {
-    content: "";
-    position: fixed;
-    bottom: 0;
-    left: 0;
+   footer {
     width: 100%;
-    height: 4rem;
-    background: #e8fdff;
-    border-top: 3px solid rgba(0, 0, 0, 0.15);
-    z-index: -1;
+    margin: 0;
+    padding: 3rem 0; /* 下側水色の余白を使って文字を中央に配置 */
+    background-color: transparent;
   }
 
-  /* 縦並びのボタンを横長にせず中央でコンパクトに */
+  /* ボタンの間隔を開け、横幅を狭くする */
   .tab-nav {
     flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.5rem; /* 間隔を広げる */
     width: 100%;
   }
 
   .tab-nav button {
-    width: 200px;
+    width: 160px; /* 横幅を狭くする */
     padding: 0.6rem 1rem;
     text-align: center;
   }
