@@ -452,7 +452,7 @@ main {
     box-sizing: border-box;
   }
 
-  /* 上部の水色エリア（HTMLに <div class="mobile-top-band" aria-hidden="true"></div> を配置） */
+/* 上部の水色エリア（HTMLに <div class="mobile-top-band" aria-hidden="true"></div> を配置） */
   .mobile-top-band,
   .site-header {
     display: block !important;
@@ -460,7 +460,9 @@ main {
     height: 25px; /* 上部水色エリアの高さ（好みに合わせて調整） */
     background-color: #e8fdff !important;
     box-sizing: border-box;
-    margin-bottom: -8px;
+    margin-bottom: -8px; /* 重なり具合（-8px〜-20pxの間で調整） */
+    position: relative;
+    z-index: 10;
   }
 
   /* 白い紙エリアを画面幅いっぱいに */
