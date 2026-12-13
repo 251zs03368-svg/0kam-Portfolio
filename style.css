@@ -460,7 +460,7 @@ main {
     height: 25px; /* 上部水色エリアの高さ（好みに合わせて調整） */
     background-color: #e8fdff !important;
     box-sizing: border-box;
-    margin-bottom: -8px; /* 重なり具合（-8px〜-20pxの間で調整） */
+    margin-bottom: -15px; /* 重なり具合（-8px〜-20pxの間で調整） */
     position: relative;
     z-index: 10;
   }
