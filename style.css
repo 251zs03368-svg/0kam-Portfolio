@@ -434,12 +434,6 @@ main {
   }
 }
 
-/* 基本設定（PC・スマホ共通） */
-body {
-  margin: 0;
-  background-color: #ffffff;
-}
-
 /* PC表示ではスマホ専用改行を非表示 */
 .mobile-break {
   display: none;
@@ -447,19 +441,23 @@ body {
 
 /* スマホ表示（画面幅768px以下） */
 @media (max-width: 768px) {
+  html,
   body {
-    background-color: #ffffff;
     margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #ffffff;
+    overflow-x: hidden;
   }
 
   /* 上部の水色帯 */
   .site-header {
-    background-color: #aeeef8;
-    height: 72px; /* 帯の太さは好みに合わせて調整してください */
+    background-color: #e8fdff; /* 元から使っている水色コードがあれば変更 */
+    height: 64px;
     width: 100%;
   }
 
-  /* 白い紙エリア（上下の余白は維持しつつ中央配置） */
+  /* 中央の白い紙エリア（横幅いっぱい・上下余白を維持） */
   .page-paper {
     background-color: #ffffff;
     width: 100%;
@@ -467,14 +465,36 @@ body {
     box-sizing: border-box;
   }
 
+  /* タイトルとボタンの間隔を広げる */
+  .page-paper h1 {
+    margin-bottom: 24px;
+  }
+
+  /* ボタン配置：縦並び・間隔を広め */
+  .tab-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 28px;
+  }
+
+  /* 文字が変な改行をしないよう幅を確保 */
+  .tab-nav button {
+    min-width: 180px;
+    padding: 10px 18px;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+
   /* 下部の水色帯と著作権表記の上下・左右中央揃え */
   .site-footer {
-    background-color: #aeeef8;
-    min-height: 96px; /* 帯の高さ */
+    background-color: #e8fdff; /* 上と同じ淡い水色に統一 */
+    min-height: 96px;
     width: 100%;
     display: flex;
-    align-items: center;     /* 上下中央 */
-    justify-content: center; /* 左右中央 */
+    align-items: center;
+    justify-content: center;
     padding: 16px;
     box-sizing: border-box;
   }
@@ -482,20 +502,6 @@ body {
   .copyright {
     margin: 0;
     text-align: center;
-  }
-
-  /* ボタン配置：縦並び・横幅を狭め・間隔を広め */
-  .tab-nav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin: 20px 0;
-  }
-
-  .tab-nav button {
-    width: 130px;
-    padding: 8px 12px;
   }
 
   /* スマホ表示のときだけ改行を有効化 */
