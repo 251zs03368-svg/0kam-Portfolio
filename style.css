@@ -434,8 +434,9 @@ main {
   }
 }
 
-/* PC表示ではスマホ専用改行を非表示 */
-.mobile-break {
+/* PC表示ではスマホ専用改行・スマホ用上部水色エリアを非表示 */
+.mobile-break,
+.mobile-top-band {
   display: none;
 }
 
@@ -451,12 +452,14 @@ main {
     box-sizing: border-box;
   }
 
-  /* 上部の水色帯（HTMLに .site-header がある場合） */
+  /* 上部の水色エリア（HTMLに <div class="mobile-top-band" aria-hidden="true"></div> を配置） */
+  .mobile-top-band,
   .site-header {
-    display: block;
-    width: 100%;
-    height: 64px;
-    background-color: #e8fdff;
+    display: block !important;
+    width: 100% !important;
+    height: 72px; /* 上部水色エリアの高さ（好みに合わせて調整） */
+    background-color: #e8fdff !important;
+    box-sizing: border-box;
   }
 
   /* 白い紙エリアを画面幅いっぱいに */
