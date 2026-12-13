@@ -1,0 +1,435 @@
+body {
+  background-color: #F6FEFF;
+  color: #4C5D6E;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  margin: 0;
+  text-align: center;
+  padding-top: 3rem;
+}
+
+h1 {
+  color: #334059;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+h2 {
+  color: #4C6276;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  color: #556079;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+p, li {
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+section {
+  padding: 0.5rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5rem auto;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+#contact dl {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+#contact p {
+  margin-bottom: 2rem;
+}
+
+#contact dt {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #3A414E;
+}
+
+#contact dd {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+a {
+  color: #151E30;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: 3.5rem;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+footer p {
+  color: #4C5D6E;
+  font-size: 0.875rem;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  background-color: #151e30;
+  color: #dbfbff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: none; /* 初期状態は非表示 */
+}
+
+#backToTop:hover {
+  background-color: #334059;
+}
+
+.tab-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 4.00rem 0 1.50rem; /* 上：3.75rem（広め）、左右：0、下：0.25rem（かなり狭め） */
+}
+
+.tab-nav button {
+  background: transparent;
+  color: #4C5D6E;
+  border: 1px solid #4C5D6E;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-nav button:hover,
+.tab-nav button.active-tab {
+  background-color: #151E30;
+  color: #F6FEFF;
+  border-color: #151E30;
+  box-shadow: 0 4px 12px rgba(21, 30, 48, 0.2);
+}
+section {
+  padding: 0.5rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  display: none;
+  opacity: 0;
+}
+
+section.active {
+  display: block;
+}
+
+section.active.show {
+  opacity: 1;
+  animation: fadeInSection 1.8s ease forwards;
+}
+
+@keyframes fadeInSection {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 5.1rem; /* 上部の空白を確保 */
+  min-height: 100vh;
+  box-sizing: border-box;
+  /* 水色、影、白、影、水色で境界を表現 */
+  background: linear-gradient(
+    90deg,
+    #e8fdff 0%,
+    #e8fdff calc(15% - 10px),
+    rgba(0,0,0,0.15) calc(15% - 10px),
+    rgba(0,0,0,0.05) 15%,
+    #ffffff 15%,
+    #ffffff 85%,
+    rgba(0,0,0,0.05) 85%,
+    rgba(0,0,0,0.15) calc(85% + 10px),
+    #e8fdff calc(85% + 10px),
+    #e8fdff 100%
+  );
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: transparent; /* 重ねる四角はなし */
+}
+.video-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.video-item {
+  flex: 1;
+  min-width: 0;
+}
+/* 「作品ギャラリー」のすぐ下に置く切り替えボタン */
+.gallery-switch {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: 32px;
+}
+
+/* 「作品ギャラリー」の切り替えボタン：立体感のあるキートップ風 */
+.gallery-tab {
+  position: relative;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #334059;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fa 100%);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  /* 紙のふわっとした影ではなく、キートップのハイライト＋側面/底面の立体感 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(51, 64, 89, 0.12),
+    0 3px 0 #c5d0dc,
+    0 6px 10px rgba(21, 30, 48, 0.14);
+  transition:
+    transform 0.1s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.1s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+/* ホバー：わずかにキーが持ち上がる */
+.gallery-tab:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #ffffff 0%, #eef4f8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(51, 64, 89, 0.14),
+    0 4px 0 #bcc9d6,
+    0 8px 13px rgba(21, 30, 48, 0.17);
+}
+
+/* 押している瞬間（:active）：キーの壁が縮み、天面が沈んでほんのり暗くなる */
+.gallery-tab:active {
+  transform: translateY(2.5px) scale(0.99);
+  color: #f6feff;
+  background: linear-gradient(180deg, #2d394f 0%, #37455e 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 #8d9aa9,
+    0 2px 4px rgba(21, 30, 48, 0.12);
+}
+
+/* 選択中のタブ（.is-active）：押し込まれたまま落ち着いたキー状態 */
+.gallery-tab.is-active {
+  transform: translateY(1.5px);
+  color: #f6feff;
+  background: linear-gradient(180deg, #334059 0%, #3c4b68 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 1.5px 0 #9aa7b6,
+    0 3px 6px rgba(21, 30, 48, 0.15);
+}
+
+/* 非表示パネルは確実に隠す */
+.gallery-panel[hidden] {
+  display: none;
+}
+
+/* スマホなど画面幅が狭いときは縦並びに切り替え */
+@media (max-width: 768px) {
+  .video-row {
+    flex-direction: column;
+  }
+}
+
+/* セクション大見出し（自己紹介・活動実績・作品ギャラリー） */
+.section-heading,
+.achievements-heading,
+.gallery-title {
+  font-size: 2.00rem;
+  font-weight: 400;
+  color: #3a4659;
+  letter-spacing: 0.04em;
+  font-family: "Sawarabi Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+/* 「イラスト作品」「アニメーション作品」などの小見出し */
+.works-subheading {
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.animation-heading {
+  margin-bottom: 44px;
+}
+
+.caption-lg {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.past-works-lead {
+  margin-top: 80px;
+}
+.jisseki-spacing {
+  letter-spacing: -0.06em;
+}
+/* 「作品ギャラリー」のすぐ下に置く切り替えボタン（中央寄せ） */
+.gallery-switch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: 32px;
+}
+/* セクション大見出し（自己紹介・活動実績・作品ギャラリー）を中央揃え */
+.section-heading,
+.achievements-heading,
+.gallery-title {
+  text-align: center;
+  font-size: 2.00rem;
+  font-weight: 400;
+  color: #3a4659;
+  letter-spacing: 0.04em;
+  font-family: "Sawarabi Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+/* 「作品ギャラリー」とボタンの間、およびボタンと下のコンテンツの間の余白を広げる */
+.gallery-switch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;    /* 「作品ギャラリー」とボタンの間 */
+  margin-bottom: 50px; /* ボタンと下の「制作途中のアニメーション」などの間 */
+}
+/* 「イラスト」「アニメーション」パネルが切り替わるときにふわっと表示する */
+.gallery-panel {
+  animation: fadeInPanel 1.0s ease forwards;
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* 「自己紹介」タイトルと、その下の本文のタイトル（小見出しなど）の間を少し広げる */
+#about h2,
+#about .section-heading {
+  margin-bottom: 1.8rem;
+}
+
+#about h2 + h3 {
+  margin-top: 1.5rem;
+}
+
+.single-letter-blur {
+  color: #334059;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-family: "Shippori Mincho", "Sawarabi Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.single-letter-blur span {
+  display: inline-block;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* .is-animating が付いたときにアニメーションを再生 */
+.single-letter-blur.is-animating span {
+  /* 前半は勢いよく行き過ぎ、後半は途中で止まらず滑らかに本来の位置へ戻る */
+  animation: singleCharBlurSettle 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 左の文字ほど戻りがじわっと長め・ゆっくりになるよう duration を段階調整 */
+.single-letter-blur.is-animating span:nth-child(1)  { animation-delay: 0.00s; animation-duration: 1.44s; }
+.single-letter-blur.is-animating span:nth-child(2)  { animation-delay: 0.03s; animation-duration: 1.40s; }
+.single-letter-blur.is-animating span:nth-child(3)  { animation-delay: 0.06s; animation-duration: 1.36s; }
+.single-letter-blur.is-animating span:nth-child(4)  { animation-delay: 0.09s; animation-duration: 1.33s; }
+.single-letter-blur.is-animating span:nth-child(5)  { animation-delay: 0.12s; animation-duration: 1.30s; }
+.single-letter-blur.is-animating span:nth-child(6)  { animation-delay: 0.15s; animation-duration: 1.27s; }
+.single-letter-blur.is-animating span:nth-child(7)  { animation-delay: 0.18s; animation-duration: 1.24s; }
+.single-letter-blur.is-animating span:nth-child(8)  { animation-delay: 0.21s; animation-duration: 1.21s; }
+.single-letter-blur.is-animating span:nth-child(9)  { animation-delay: 0.24s; animation-duration: 1.19s; }
+.single-letter-blur.is-animating span:nth-child(10) { animation-delay: 0.27s; animation-duration: 1.17s; }
+.single-letter-blur.is-animating span:nth-child(11) { animation-delay: 0.30s; animation-duration: 1.15s; }
+.single-letter-blur.is-animating span:nth-child(12) { animation-delay: 0.33s; animation-duration: 1.13s; }
+.single-letter-blur.is-animating span:nth-child(13) { animation-delay: 0.36s; animation-duration: 1.11s; }
+.single-letter-blur.is-animating span:nth-child(14) { animation-delay: 0.40s; animation-duration: 1.09s; }
+
+@keyframes singleCharBlurSettle {
+  0% {
+    opacity: 0;
+    transform: translateX(-140px);
+    /* 左から来る影（濃さを少し戻して残像を見やすく） */
+    text-shadow:
+      -36px 0 0px rgba(51, 64, 89, 0.25),
+      -50px 0 0px rgba(51, 64, 89, 0.105);
+  }
+  26% {
+    opacity: 1;
+    /* 1回で勢いよく滑らかに右へ行き過ぎる位置へ */
+    transform: translateX(2.95px);
+    /* 文字の行き過ぎ量に合わせて影も控えめに */
+    text-shadow:
+      3px 0 0px rgba(51, 64, 89, 0.14),
+      7px 0 0px rgba(51, 64, 89, 0.07);
+  }
+  100% {
+    opacity: 1;
+    /* 途中で止まらず、本来の位置まで一続きで滑らかに戻る */
+    transform: translateX(0);
+    text-shadow:
+      0px 0 0px rgba(51, 64, 89, 0),
+      0px 0 0px rgba(51, 64, 89, 0);
+  }
+}
