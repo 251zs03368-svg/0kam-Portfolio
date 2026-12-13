@@ -434,46 +434,72 @@ main {
   }
 }
 
+/* 基本設定（PC・スマホ共通） */
+body {
+  margin: 0;
+  background-color: #ffffff;
+}
+
+/* PC表示ではスマホ専用改行を非表示 */
+.mobile-break {
+  display: none;
+}
+
+/* スマホ表示（画面幅768px以下） */
 @media (max-width: 768px) {
   body {
-    background-color: #e8fdff; /* 背景全体を水色に */
+    background-color: #ffffff;
     margin: 0;
-    padding: 0;
-    min-height: 100vh;
+  }
+
+  /* 上部の水色帯 */
+  .site-header {
+    background-color: #aeeef8;
+    height: 72px; /* 帯の太さは好みに合わせて調整してください */
+    width: 100%;
+  }
+
+  /* 白い紙エリア（上下の余白は維持しつつ中央配置） */
+  .page-paper {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 24px 16px 32px;
+    box-sizing: border-box;
+  }
+
+  /* 下部の水色帯と著作権表記の上下・左右中央揃え */
+  .site-footer {
+    background-color: #aeeef8;
+    min-height: 96px; /* 帯の高さ */
+    width: 100%;
+    display: flex;
+    align-items: center;     /* 上下中央 */
+    justify-content: center; /* 左右中央 */
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  .copyright {
+    margin: 0;
+    text-align: center;
+  }
+
+  /* ボタン配置：縦並び・横幅を狭め・間隔を広め */
+  .tab-nav {
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-sizing: border-box;
-  }
-
-  main {
-    background-color: #ffffff; /* 白い紙部分 */
-    width: 100%;
-    /* 上下の水色領域を約4remずつ残す計算 */
-    min-height: calc(100vh - 8rem);
-    padding-top: 2rem; /* 元々の白い部分の上部余白を維持 */
-    padding-bottom: 2rem;
-    box-sizing: border-box;
-  }
-
-   footer {
-    width: 100%;
-    margin: 0;
-    padding: 3rem 0; /* 下側水色の余白を使って文字を中央に配置 */
-    background-color: transparent;
-  }
-
-  /* ボタンの間隔を開け、横幅を狭くする */
-  .tab-nav {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem; /* 間隔を広げる */
-    width: 100%;
+    gap: 16px;
+    margin: 20px 0;
   }
 
   .tab-nav button {
-    width: 160px; /* 横幅を狭くする */
-    padding: 0.6rem 1rem;
-    text-align: center;
+    width: 130px;
+    padding: 8px 12px;
+  }
+
+  /* スマホ表示のときだけ改行を有効化 */
+  .mobile-break {
+    display: block;
   }
 }
