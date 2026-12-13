@@ -460,6 +460,7 @@ main {
     height: 25px; /* 上部水色エリアの高さ（好みに合わせて調整） */
     background-color: #e8fdff !important;
     box-sizing: border-box;
+    margin-bottom: -8px;
   }
 
   /* 白い紙エリアを画面幅いっぱいに */
